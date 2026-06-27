@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Startup Idea Evaluation System</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Startup Idea Evaluation System</h1>
+
+<form method="POST">
+
+<label>Startup Idea</label>
+<input type="text" name="idea" required>
+
+<label>Target Market</label>
+<input type="text" name="market" required>
+
+<label>Investment Amount (₹)</label>
+<input type="number" name="investment" required>
+
+<button type="submit">Evaluate</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+<h2>Evaluation Result</h2>
+<h3>Feasibility Score: {{ result.score }}/100</h3>
+<p><strong>Market Potential:</strong>
+{{ result.market_potential }}</p>
+
+<p><strong>Risk Level:</strong>
+{{ result.risk }}</p>
+
+<p><strong>Recommendation:</strong>
+{{ result.recommendation }}</p>
+
+<h3>SWOT Analysis</h3>
+
+<ul>
+<li><b>Strengths:</b> {{ result.swot.Strengths }}</li>
+<li><b>Weaknesses:</b> {{ result.swot.Weaknesses }}</li>
+<li><b>Opportunities:</b> {{ result.swot.Opportunities }}</li>
+<li><b>Threats:</b> {{ result.swot.Threats }}</li>
+</ul>
+<h3>Business Plan Summary</h3>
+
+<pre>
+{{ result.business_plan }}
+</pre>
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
